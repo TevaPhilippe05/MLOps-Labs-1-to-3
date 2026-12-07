@@ -4,10 +4,10 @@ install:
 	uv sync --locked
 
 format:
-	uv run black mylib cli api gui tests
+	uv run black mylib cli api gui training tests
 
 format-check:
-	uv run black --check mylib cli api gui tests
+	uv run black --check mylib cli api gui training tests
 
 lint:
 	uv run pylint --disable=R,C mylib cli api gui

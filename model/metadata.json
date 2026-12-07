@@ -1,0 +1,9 @@
+{
+  "registered_model": "pet-breed-classifier",
+  "version": "1",
+  "run_id": "ab07bebd6dbf4184aa5e7ae5ccbc1c27",
+  "val_accuracy": 0.8369565217391305,
+  "test_accuracy": 0.8323793949304987,
+  "onnx_size_mb": 9.327206,
+  "onnx_latency_ms": 12.866020202636719
+}

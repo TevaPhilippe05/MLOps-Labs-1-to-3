@@ -14,15 +14,16 @@ def cli():
 @cli.command()
 @click.argument("image_path", type=click.Path(exists=True))
 def predict(image_path):
-    """Predict the class of an image
+    """Predict the breed of a cat or a dog in an image
 
-    Example: uv run python -m cli.cli predict images/cat.jpg
+    Example: uv run python -m cli.cli predict images/dog.png
     """
     try:
         image = Image.open(image_path)
     except UnidentifiedImageError as error:
         raise click.ClickException("The file is not an image") from error
-    label = classifier.predict(image)
+    model = classifier.Classifier()
+    label = model.predict(image)
     click.echo(label)
 
 
@@ -34,7 +35,7 @@ def predict(image_path):
 def resize(image_path, width, height, output):
     """Resize an image and save it
 
-    Example: uv run python -m cli.cli resize images/cat.jpg --width 100 --height 100
+    Example: uv run python -m cli.cli resize images/dog.png --width 100 --height 100
     """
     try:
         image = Image.open(image_path)

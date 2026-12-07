@@ -25,6 +25,7 @@ COPY --from=builder /app/.venv /app/.venv
 COPY mylib ./mylib
 COPY api ./api
 COPY templates ./templates
+COPY model ./model
 
 USER appuser
 

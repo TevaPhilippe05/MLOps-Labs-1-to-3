@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import numpy as np
 import pytest
 from PIL import Image
 
@@ -16,15 +17,37 @@ def image():
     return Image.open(IMAGE_PATH)
 
 
-def test_predict(image):
+@pytest.fixture
+def model():
+    """Load the ONNX model"""
+    return classifier.Classifier()
+
+
+def test_model_files_exist():
+    """Check that the exported model and its class names are in the project"""
+    assert classifier.MODEL_PATH.exists()
+    assert classifier.CLASS_NAMES_PATH.exists()
+    assert classifier.METADATA_PATH.exists()
+
+
+def test_preprocess(model, image):
+    """Check that the image has the shape and the values expected by the model"""
+    array = model.preprocess(image)
+    assert array.shape == (1, 3, 224, 224)
+    assert array.dtype == np.float32
+    assert array.min() >= 0
+    assert array.max() <= 1
+
+
+def test_predict(model, image):
     """Check that the prediction is one of the class names"""
-    assert classifier.predict(image) in classifier.CLASS_NAMES
+    assert model.predict(image) in model.class_names
 
 
-def test_predict_not_an_image():
+def test_predict_not_an_image(model):
     """Check that predict refuses an input that is not an image"""
     with pytest.raises(TypeError):
-        classifier.predict("dog.png")
+        model.predict("dog.png")
 
 
 def test_resize(image):

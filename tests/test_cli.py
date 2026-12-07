@@ -22,7 +22,7 @@ def test_predict(runner):
     """Check that the command predict shows one of the class names"""
     result = runner.invoke(cli, ["predict", IMAGE_PATH])
     assert result.exit_code == 0
-    assert result.output.strip() in classifier.CLASS_NAMES
+    assert result.output.strip() in classifier.Classifier().class_names
 
 
 def test_predict_not_an_image(runner, tmp_path):

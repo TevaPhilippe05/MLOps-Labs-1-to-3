@@ -8,7 +8,6 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from api.api import app
-from mylib import classifier
 
 IMAGE_PATH = Path(__file__).parent.parent / "images" / "dog.png"
 
@@ -16,7 +15,9 @@ IMAGE_PATH = Path(__file__).parent.parent / "images" / "dog.png"
 @pytest.fixture
 def client():
     """Create the TestClient used to call the endpoints"""
-    return TestClient(app)
+    # The "with" runs the lifespan of the API, so the model is loaded
+    with TestClient(app) as test_client:
+        yield test_client
 
 
 @pytest.fixture
@@ -39,14 +40,16 @@ def test_home(client):
 def test_health(client):
     """Check that the health check answers"""
     response = client.get("/health")
-    assert response.json() == {"status": "ok"}
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
+    assert "model_version" in response.json()
 
 
 def test_predict(client, image_bytes):
     """Check that /predict returns one of the class names"""
     response = client.post("/predict", files={"file": image_bytes})
     assert response.status_code == 200
-    assert response.json()["label"] in classifier.CLASS_NAMES
+    assert response.json()["label"] in client.app.state.classifier.class_names
 
 
 def test_predict_not_an_image(client):

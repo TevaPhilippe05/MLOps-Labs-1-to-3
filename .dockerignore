@@ -8,3 +8,7 @@ tests/
 images/
 cli/
 gui/
+data/
+training/
+mlflow_server.py
+.env

@@ -24,6 +24,9 @@ def serve():
         "mlflow server --host 0.0.0.0 --port 5000 --workers 1 "
         "--backend-store-uri sqlite:////data/mlflow.db "
         "--artifacts-destination /data/artifacts "
-        "--allowed-hosts '*.modal.run,localhost:*'"
+        "--allowed-hosts '*.modal.run,localhost:*' "
+        # The browser of the MLflow UI sends requests from this address
+        "--cors-allowed-origins "
+        "'https://tevaphilippe05--mlflow-server-serve.us-east.modal.run'"
     )
     subprocess.Popen(command, shell=True)
